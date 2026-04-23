@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health care with dhruv</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>Health care with dhruv</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i class="fa-solid fa-house"></i> Dashboard</li>
+                <li data-target="workouts"><i class="fa-solid fa-dumbbell"></i> Home Workouts</li>
+                <li data-target="diet"><i class="fa-solid fa-apple-whole"></i> Diet & Health</li>
+                <li data-target="profile"><i class="fa-solid fa-user"></i> Profile</li>
+            </ul>
+            <div class="theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+                <label class="switch">
+                    <input type="checkbox" id="theme-switch">
+                    <span class="slider round"></span>
+                </label>
+                <i class="fa-solid fa-sun"></i>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header>
+                <h1>Welcome back, <span id="user-name">User</span>! 👋</h1>
+                <p>Let's crush your goals today.</p>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page-section active">
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info">
+                            <h3>Calories Burned</h3>
+                            <p class="stat-value">450 kcal</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon water"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="stat-info">
+                            <h3>Water Intake</h3>
+                            <p class="stat-value"><span id="water-count">3</span> / 8 Glasses</p>
+                            <div class="water-controls">
+                                <button id="add-water" class="btn btn-small btn-primary">+</button>
+                                <button id="remove-water" class="btn btn-small btn-outline">-</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon exercise"><i class="fa-solid fa-person-running"></i></div>
+                        <div class="stat-info">
+                            <h3>Active Time</h3>
+                            <p class="stat-value">45 mins</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-widgets">
+                    <div class="widget glass">
+                        <h2>Today's Exercise Routine</h2>
+                        <ul class="routine-list" id="daily-routine">
+                            <!-- Populated by JS -->
+                        </ul>
+                        <button class="btn btn-primary mt-3" onclick="document.querySelector('[data-target=\'workouts\']').click()">Edit Routine</button>
+                    </div>
+                    
+                    <div class="widget glass">
+                        <h2>Daily Health Check</h2>
+                        <div class="health-check">
+                            <label>How are you feeling today?</label>
+                            <div class="mood-selector">
+                                <button class="mood-btn" data-mood="great">😄 Great</button>
+                                <button class="mood-btn" data-mood="good">🙂 Good</button>
+                                <button class="mood-btn" data-mood="okay">😐 Okay</button>
+                                <button class="mood-btn" data-mood="bad">😔 Bad</button>
+                            </div>
+                            <div class="mt-3">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="daily-weight" placeholder="e.g. 70" class="input-field">
+                            </div>
+                            <button class="btn btn-primary mt-2" id="save-health">Save Log</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workouts Section -->
+            <section id="workouts" class="page-section">
+                <h2>Manage Exercises</h2>
+                <div class="workout-manager glass">
+                    <div class="add-exercise">
+                        <h3>Add New Exercise</h3>
+                        <div class="input-group">
+                            <input type="text" id="new-ex-name" placeholder="Exercise Name (e.g. Pushups)" class="input-field">
+                            <input type="number" id="new-ex-sets" placeholder="Sets" class="input-field small">
+                            <input type="number" id="new-ex-reps" placeholder="Reps" class="input-field small">
+                            <button id="add-exercise-btn" class="btn btn-primary">Add</button>
+                        </div>
+                    </div>
+                    <div class="exercise-list-container mt-4">
+                        <h3>Your Routine</h3>
+                        <ul id="manage-routine-list" class="routine-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2 class="mt-4">Home Workouts Library</h2>
+                <div class="workout-library grid-3">
+                    <!-- Library Items -->
+                    <div class="library-card glass">
+                        <img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=500&q=80" alt="Pushups">
+                        <div class="card-content">
+                            <h4>Pushups</h4>
+                            <p>Chest, Triceps, Shoulders</p>
+                        </div>
+                    </div>
+                    <div class="library-card glass">
+                        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500&q=80" alt="Squats">
+                        <div class="card-content">
+                            <h4>Squats</h4>
+                            <p>Quads, Glutes, Hamstrings</p>
+                        </div>
+                    </div>
+                    <div class="library-card glass">
+                        <img src="https://images.unsplash.com/photo-1526581100-33a5a41ae104?w=500&q=80" alt="Pullups">
+                        <div class="card-content">
+                            <h4>Pullups</h4>
+                            <p>Back, Biceps</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diet Section -->
+            <section id="diet" class="page-section">
+                <h2>Diet & Nutrition</h2>
+                <div class="diet-tracker glass">
+                    <div class="meals-grid">
+                        <div class="meal-card">
+                            <h3>Breakfast</h3>
+                            <textarea placeholder="What did you eat?" class="input-field textarea"></textarea>
+                            <input type="number" placeholder="Calories" class="input-field mt-2">
+                        </div>
+                        <div class="meal-card">
+                            <h3>Lunch</h3>
+                            <textarea placeholder="What did you eat?" class="input-field textarea"></textarea>
+                            <input type="number" placeholder="Calories" class="input-field mt-2">
+                        </div>
+                        <div class="meal-card">
+                            <h3>Dinner</h3>
+                            <textarea placeholder="What did you eat?" class="input-field textarea"></textarea>
+                            <input type="number" placeholder="Calories" class="input-field mt-2">
+                        </div>
+                        <div class="meal-card">
+                            <h3>Snacks</h3>
+                            <textarea placeholder="What did you eat?" class="input-field textarea"></textarea>
+                            <input type="number" placeholder="Calories" class="input-field mt-2">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-4 w-full">Log Meals</button>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="page-section">
+                <h2>Your Profile</h2>
+                <div class="profile-card glass">
+                    <div class="profile-header">
+                        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="profile-info">
+                            <input type="text" id="profile-name" value="User" class="input-field profile-name-input">
+                            <p>Member since 2026</p>
+                        </div>
+                    </div>
+                    <div class="profile-details mt-4">
+                        <div class="input-group-vertical">
+                            <label>Age</label>
+                            <input type="number" value="25" class="input-field">
+                        </div>
+                        <div class="input-group-vertical">
+                            <label>Height (cm)</label>
+                            <input type="number" value="175" class="input-field">
+                        </div>
+                        <div class="input-group-vertical">
+                            <label>Target Weight (kg)</label>
+                            <input type="number" value="65" class="input-field">
+                        </div>
+                        <button class="btn btn-primary mt-3" id="save-profile">Save Profile Changes</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
